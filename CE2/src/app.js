@@ -1,8 +1,9 @@
 import express from 'express';
+import { extname, join } from 'node:path';
 import { handleError } from './middleware/errors.js';
 import { createApiRouter } from './routes/api.routes.js';
 
-export function createApp({ db, verifyToken, allowedOrigins = [] }) {
+export function createApp({ db, verifyToken, allowedOrigins = [], frontendDir }) {
   const app = express();
   app.disable('x-powered-by');
   app.use('/api', (req, res, next) => {
@@ -19,6 +20,13 @@ export function createApp({ db, verifyToken, allowedOrigins = [] }) {
     next();
   });
   app.use('/api', express.json({ limit: '96kb' }), createApiRouter(db, verifyToken));
+  if (frontendDir) {
+    app.use(express.static(frontendDir));
+    app.get('/{*frontendPath}', (req, res, next) => {
+      if (extname(req.path) || !req.accepts('html')) return next();
+      res.sendFile(join(frontendDir, 'index.html'));
+    });
+  }
   app.use(handleError);
   return app;
 }
