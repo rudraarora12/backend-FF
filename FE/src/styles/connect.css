@@ -1,0 +1,298 @@
+/* ==========================================================================
+   Interview Intelligence — Interview Connect Feature Styles
+   ========================================================================== */
+
+/* Verified Candidate Card Grid */
+.connect-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.candidate-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--tr-smooth);
+}
+
+.candidate-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(194, 194, 194, 0.4);
+  box-shadow: 
+    0 12px 35px rgba(0, 0, 0, 0.5),
+    0 0 25px rgba(194, 194, 194, 0.15);
+}
+
+/* Verified Badge */
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  background: rgba(145, 145, 145, 0.12);
+  border: 1px solid rgba(145, 145, 145, 0.35);
+  border-radius: var(--radius-pill);
+  color: var(--accent-emerald);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.verified-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.candidate-header-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.candidate-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(194, 194, 194, 0.3);
+}
+
+.candidate-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.candidate-company-title {
+  font-size: 0.9rem;
+  color: var(--accent-cyan);
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+.candidate-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  background: rgba(5, 5, 5, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.candidate-meta-item .val {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  display: block;
+}
+
+.candidate-meta-item .lbl {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* Time Slot Buttons */
+.slot-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.slot-btn {
+  padding: 0.65rem 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: rgba(5, 5, 5, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--tr-fast);
+}
+
+.slot-btn:hover:not(.disabled) {
+  background: rgba(194, 194, 194, 0.15);
+  border-color: var(--accent-cyan);
+  color: #FFFFFF;
+}
+
+.slot-btn.active {
+  background: linear-gradient(135deg, #a5a5a5 0%, #c2c2c2 100%);
+  color: #FFFFFF;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(194, 194, 194, 0.4);
+}
+
+.slot-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Video Call Demo Interface */
+.video-session-container {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+  min-height: calc(100vh - 120px);
+  padding-top: 6rem;
+}
+
+.video-main-viewport {
+  background: rgba(5, 5, 5, 0.95);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-feed-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.video-frame {
+  background: #050505;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-frame-overlay {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.video-controls-bar {
+  background: rgba(16, 16, 16, 0.9);
+  border-top: 1px solid var(--border-subtle);
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.video-control-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--tr-fast);
+}
+
+.video-control-btn:hover {
+  background: rgba(194, 194, 194, 0.2);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.video-control-btn.end-btn {
+  background: rgba(104, 104, 104, 0.2);
+  border-color: var(--accent-rose);
+  color: var(--accent-rose);
+}
+
+.video-control-btn.end-btn:hover {
+  background: var(--accent-rose);
+  color: #FFFFFF;
+}
+
+/* Chat Drawer Panel */
+.video-side-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-messages-wrap {
+  flex: 1;
+  padding: 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.chat-bubble {
+  max-width: 85%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.chat-bubble.student {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #a5a5a5 0%, #c2c2c2 100%);
+  color: #FFFFFF;
+}
+
+.chat-bubble.candidate {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 1024px) {
+  .connect-grid { grid-template-columns: repeat(2, 1fr); }
+  .video-session-container { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .candidate-meta-grid { grid-template-columns: repeat(2, 1fr); }
+  .slot-btn-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .connect-grid { grid-template-columns: 1fr; }
+  .video-feed-grid { grid-template-columns: 1fr; }
+  .candidate-header-row { flex-direction: column; align-items: flex-start; }
+}
+
